@@ -593,7 +593,7 @@
       </div>
     </section>
 
-    <p class="note">Version 0.9.9</p>
+    <p class="note">Version 1.0.0</p>
   </main>
 
   <!-- JavaScript: Artikel, Preise und Berechnungen -->
@@ -602,15 +602,16 @@
     // 1. Sortiment und Preise
     // Alle Geldbeträge sind in Cent angegeben: 100 = 1 Euro.
     // deposit: PFAND bedeutet, dass zusätzlich Pfand berechnet wird.
-    const PFAND = 150;
+    const PFAND = 300;
     const items = [
-      {name: 'Glühwein', group: 'drinks', emoji: '🍷', price: 100, deposit: PFAND},
-      {name: 'Kinderpunsch', group: 'drinks', emoji: '🧃', price: 100, deposit: PFAND},
-      {name: 'Wasser', group: 'drinks', emoji: '💧', price: 100, deposit: PFAND},
-      {name: 'Waffeln', group: 'food', emoji: '🧇', price: 100, deposit: 0},
-      {name: 'Vanillekipferl', group: 'food', emoji: '🍪', price: 100, deposit: 0},
-      {name: 'Gebrannte Mandeln', group: 'food', emoji: '🌰', price: 100, deposit: 0},
-      {name: 'Kerzen', group: 'other', emoji: '🕯️', price: 100, deposit: 0},
+      {name: 'Glühwein', group: 'drinks', emoji: '🍷', price: 350, deposit: PFAND},
+      {name: 'Kinderpunsch', group: 'drinks', emoji: '🧃', price: 200, deposit: PFAND},
+      {name: 'Eierlikör', group: 'drinks', emoji: '🥚', price: 100, deposit: 0},
+      {name: 'Wasser', group: 'drinks', emoji: '💧', price: 100, deposit: 0},
+      {name: 'Waffeln', group: 'food', emoji: '🧇', price: 250, deposit: 0},
+      {name: 'Vanillekipferl', group: 'food', emoji: '🍪', price: 400, deposit: 0},
+      {name: 'Gebrannte Mandeln', group: 'food', emoji: '🌰', price: 400, deposit: 0},
+      {name: 'Kerzen', group: 'other', emoji: '🕯️', price: 500, deposit: 0},
       {name: 'Pfand zurück', group: 'other', emoji: '↩️', price: -PFAND, deposit: 0}
     ];
 
