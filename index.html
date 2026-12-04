@@ -1,51 +1,748 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174c3c"><title>Weihnachtsmarkt-Rechner</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#182b24;font:16px system-ui,sans-serif}main{max-width:520px;margin:auto;padding:16px}header{background:#174c3c;color:white;padding:19px;border-radius:18px;margin-bottom:16px}h1{font-size:23px;margin:0}header p{margin:5px 0 0;color:#d9e8dc;font-size:13px}.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}.product{background:white;border:1px solid #d5ded6;border-radius:15px;overflow:hidden}.product{min-width:0}.name{overflow-wrap:anywhere}.add{width:100%;padding:16px 8px 10px;background:white;color:inherit;display:grid;gap:4px;justify-items:center}.emoji{font-size:30px}.name{font-size:18px;font-weight:750}.sub{font-size:13px;color:#51665a}.step{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 12px}.step button{width:48px;height:44px;background:#e8eee8;color:#174c3c;font-size:25px}.step strong{font-size:25px}button{border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.35}button:focus-visible,input:focus-visible{outline:3px solid #c58f34;outline-offset:2px}.receipt{background:white;border-radius:15px;padding:15px;margin-top:12px}.line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}.total{background:#174c3c;color:white;border-radius:12px;padding:14px;margin-top:10px}.total strong{display:block;font-size:40px;font-variant-numeric:tabular-nums}.pay{margin-top:12px}label{display:block;font-weight:650;margin-bottom:6px}input{width:100%;font:inherit;font-size:22px;border:1px solid #aebdb2;border-radius:10px;padding:12px;background:white;color:#182b24}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.quick button{background:#e8eee8;color:#174c3c;padding:12px 0;font-size:14px}.change{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:12px;background:#e8eee8;border-radius:10px;font-weight:700}.change strong{font-size:27px}.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.header-top h1{min-width:0;font-size:clamp(17px,4.6vw,23px)}.reset{flex-shrink:0;min-height:44px;padding:8px 11px;background:#a12c32;color:white;font-size:14px;white-space:nowrap}.note{text-align:center;color:#65756b;font-size:12px;margin:12px 0} [hidden]{display:none!important}
-.total.payout{background:#a12c32;color:#fff}.total.payout #totalLabel{font-weight:750}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c3c">
+  <title>Weihnachtsmarkt-Rechner</title>
 
-main{padding:8px;max-width:520px}
-header{padding:6px 10px;margin-bottom:6px;border-radius:10px}
-.header-top h1{font-size:clamp(15px,4.6vw,20px);overflow-wrap:anywhere}.reset{min-height:36px;padding:5px 10px}
-.products{display:flex;flex-direction:column;gap:3px}
-.product{display:flex;align-items:center;min-height:43px;border-radius:8px}
-.add{flex:1;min-width:0;width:auto;padding:3px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;border-radius:0}
-.name{font-size:17px;line-height:1.15;overflow-wrap:normal}.sub{font-size:11px;line-height:1.2}
-.step{flex-shrink:0;gap:5px;padding:2px 4px;justify-content:flex-end}
-.step button{width:39px;height:38px;font-size:23px;border-radius:7px}.step strong{font-size:18px;text-align:center;min-width:28px;font-variant-numeric:tabular-nums}
-.receipt{padding:6px;margin-top:6px;border-radius:10px;display:flex;flex-direction:column}
-.details{order:4;margin-top:3px;font-size:12px;color:#51665a}.details summary{cursor:pointer;padding:3px 2px}
-.total{order:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin:0;border-radius:8px}.total strong{font-size:30px;white-space:nowrap}.total span{font-size:14px}
-.pay{order:1;margin-top:5px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 8px}.pay label{font-size:13px;margin:0}.pay input{font-size:16px;padding:6px 8px;min-height:36px}.quick{grid-column:1/-1;margin:0;gap:4px}.quick button{padding:6px 0;min-height:34px;font-size:13px}
-.change{order:2;margin-top:4px;padding:5px 8px;font-size:14px}.change strong{font-size:22px}
-.note{margin:4px 0 0;font-size:10px}
-@media(max-width:350px){.name{font-size:16px}.step{gap:2px}.step button{width:35px}.step strong{min-width:23px}.total strong{font-size:26px}}
+  <!-- CSS: Farben, Größen und Layout -->
+  <style>
+    *{
+      box-sizing:border-box;
+    }
 
-.product{min-height:49px}
-.add{flex-direction:row;align-items:center;gap:8px;padding:4px 8px;align-self:stretch}
-.emoji{flex:0 0 25px;width:25px;text-align:center;font-size:23px;line-height:1}
-.info{display:flex;flex-direction:column;min-width:0}
-.name{font-size:17px;overflow-wrap:normal}
-.step{gap:5px;padding:1px 4px}
-.step button{width:44px;height:44px;font-size:26px}
-.step strong{font-size:20px;min-width:28px}
-@media(max-width:350px){.name{font-size:15px}.emoji{font-size:20px;flex-basis:22px;width:22px}.add{gap:5px;padding:4px 5px}.step{gap:2px}.step button{width:40px;height:44px;font-size:24px}.step strong{min-width:23px;font-size:18px}}
+    body{
+      margin: 0;
+      background: #f3f5f1;
+      color: #182b24;
+      font:16px system-ui,sans-serif;
+    }
 
-.product{border-left-width:4px}
-.product.drinks{background:#fbe9e8;border-left-color:#ce8580}
-.product.food{background:#fbf3e5;border-left-color:#c49a58}
-.product.other{background:#edf5fa;border-left-color:#729eb9}
-.product .add{background:transparent}
-.product.group-start{margin-top:3px}
+    main{
+      max-width: 520px;
+      margin: auto;
+      padding:16px;
+    }
 
-.product .step button{background:#fff;border:1px solid #a2b3a9;color:#174c3c;box-shadow:0 1px 1px #182b2414}
-.product .step button.plus,.product .step button.minus:not(:disabled){background:#174c3c;color:#fff;border-color:#174c3c}
-.product .step button:disabled{opacity:.55}
-</style></head><body><main><header><div class="header-top"><h1>Weihnachtsmarktrechner</h1><button class="reset" id="reset" aria-label="Bestellung zurücksetzen">↻ Reset</button></div></header><div class="products" id="products"></div><section class="receipt"><details class="details"><summary>Bestelldetails</summary><div id="lines" aria-live="polite"></div></details><div class="total" aria-live="polite"><span id="totalLabel">Zu zahlen</span><strong id="total">0 €</strong></div><div class="pay" id="pay"><label for="paid">Erhaltenes Bargeld (€)</label><input id="paid" inputmode="decimal" placeholder="0" autocomplete="off"><div class="quick" id="quick"></div></div><div class="change" id="change" hidden aria-live="polite"><span id="changeLabel"></span><strong id="changeValue"></strong></div></section><p class="note">Version 0.9.8</p></main><script>
-// Preise in Cent: Hier lassen sich Produkte und Pfand zentral ändern.
-const PFAND=150;const items=[{name:'Glühwein',group:'drinks',emoji:'🍷',price:100,deposit:PFAND},{name:'Kinderpunsch',group:'drinks',emoji:'🧃',price:100,deposit:PFAND},{name:'Wasser',group:'drinks',emoji:'💧',price:100,deposit:PFAND},{name:'Waffeln',group:'food',emoji:'🧇',price:100,deposit:0},{name:'Vanillekipferl',group:'food',emoji:'🍪',price:100,deposit:0},{name:'Gebrannte Mandeln',group:'food',emoji:'🌰',price:100,deposit:0},{name:'Kerzen',group:'other',emoji:'🕯️',price:100,deposit:0},{name:'Pfand zurück',group:'other',emoji:'↩️',price:-PFAND,deposit:0}];let counts=items.map(()=>0);const $=id=>document.getElementById(id);const euro=c=>(c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:c%100===0?0:2,maximumFractionDigits:2});const sum=()=>items.reduce((s,p,i)=>s+counts[i]*(p.price+p.deposit),0);
-items.forEach((p,i)=>{const el=document.createElement('div');el.className='product '+p.group+(i>0&&items[i-1].group!==p.group?' group-start':'');el.innerHTML=`<button class="add"><span class="emoji" aria-hidden="true">${p.emoji}</span><span class="info"><span class="name">${p.name}</span><span class="sub">${euro(p.price)}${p.deposit?' + '+euro(p.deposit)+' Pfand':''}</span></span></button><div class="step"><button class="minus" aria-label="${p.name} entfernen">−</button><strong id="count${i}">0</strong><button class="plus" aria-label="${p.name} hinzufügen">+</button></div>`;const update=d=>{counts[i]=Math.max(0,counts[i]+d);if(counts.every(n=>n===0))$('paid').value='';render()};el.querySelector('.add').onclick=()=>update(1);el.querySelector('.plus').onclick=()=>update(1);el.querySelector('.minus').onclick=()=>update(-1);$('products').append(el)});
+    header{
+      background: #174c3c;
+      color: white;
+      padding: 19px;
+      border-radius: 18px;
+      margin-bottom:16px;
+    }
 
-const storageKey='weihnachtsmarkt-bestellung-v1';
-function saveOrder(){try{if(counts.every(n=>n===0)){sessionStorage.removeItem(storageKey);return}sessionStorage.setItem(storageKey,JSON.stringify({counts:Object.fromEntries(items.map((p,i)=>[p.name,counts[i]])),paid:$('paid').value}));}catch(e){/* Rechner bleibt auch ohne Speicher nutzbar. */}}
-function restoreOrder(){try{const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(!saved||!saved.counts)return;counts=items.map(p=>{const n=saved.counts[p.name];return Number.isSafeInteger(n)&&n>=0?n:0});$('paid').value=counts.some(n=>n>0)&&typeof saved.paid==='string'?saved.paid:'';}catch(e){/* Ungültige oder nicht verfügbare Daten ignorieren. */}}
-function render(){saveOrder();const t=sum();let lines=[];items.forEach((p,i)=>{ $('count'+i).textContent=counts[i];document.querySelectorAll('.minus')[i].disabled=!counts[i];if(counts[i])lines.push([`${counts[i]} × ${p.name}`,counts[i]*p.price]);});const dep=items.reduce((s,p,i)=>s+p.deposit*counts[i],0);if(dep)lines.push(['Getränkepfand',dep]);$('lines').innerHTML=lines.length?lines.map(([s,c])=>`<div class="line"><span>${s}</span><strong>${euro(c)}</strong></div>`).join(''):'<div class="line">Noch keine Artikel ausgewählt</div>';$('totalLabel').textContent=t<0?'↓ Geld an Kunden auszahlen':'Zu zahlen';$('total').parentElement.classList.toggle('payout',t<0);$('total').textContent=euro(Math.abs(t));$('pay').hidden=t<=0;const raw=$('paid').value.trim().replace(',','.');const valid=/^\d+(\.\d{0,2})?$/.test(raw);const paid=valid?Math.round(Number(raw)*100):0;$('change').hidden=!(t>0&&valid);if(t>0&&valid){$('changeLabel').textContent=paid>=t?'Rückgeld':'Noch offen';$('changeValue').textContent=euro(Math.abs(paid-t));$('changeValue').style.color=paid>=t?'#174c3c':'#a12c32'}}
-[5,10,20,50].forEach(v=>{const b=document.createElement('button');b.textContent=typeof v==='number'?v+' €':v;b.onclick=()=>{$('paid').value=typeof v==='number'?String(v):(sum()/100).toFixed(2).replace('.',',');render()};$('quick').append(b)});$('paid').addEventListener('input',render);$('reset').onclick=()=>{counts.fill(0);$('paid').value='';document.querySelector('.details').open=false;render()};restoreOrder();render();</script></body></html>
+    h1{
+      font-size: 23px;
+      margin:0;
+    }
+
+    header p{
+      margin: 5px 0 0;
+      color: #d9e8dc;
+      font-size:13px;
+    }
+
+    .products{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+
+    .product{
+      background: white;
+      border: 1px solid #d5ded6;
+      border-radius: 15px;
+      overflow:hidden;
+    }
+
+    .product{
+      min-width:0;
+    }
+
+    .name{
+      overflow-wrap:anywhere;
+    }
+
+    .add{
+      width: 100%;
+      padding: 16px 8px 10px;
+      background: white;
+      color: inherit;
+      display: grid;
+      gap: 4px;
+      justify-items:center;
+    }
+
+    .emoji{
+      font-size:30px;
+    }
+
+    .name{
+      font-size: 18px;
+      font-weight:750;
+    }
+
+    .sub{
+      font-size: 13px;
+      color:#51665a;
+    }
+
+    .step{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding:8px 12px 12px;
+    }
+
+    .step button{
+      width: 48px;
+      height: 44px;
+      background: #e8eee8;
+      color: #174c3c;
+      font-size:25px;
+    }
+
+    .step strong{
+      font-size:25px;
+    }
+
+    button{
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action:manipulation;
+    }
+
+    button:active{
+      transform:scale(.97);
+    }
+
+    button:disabled{
+      opacity:.35;
+    }
+
+    button:focus-visible,input:focus-visible{
+      outline: 3px solid #c58f34;
+      outline-offset:2px;
+    }
+
+    .receipt{
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top:12px;
+    }
+
+    .line{
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+      font-size:14px;
+    }
+
+    .total{
+      background: #174c3c;
+      color: white;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top:10px;
+    }
+
+    .total strong{
+      display: block;
+      font-size: 40px;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .pay{
+      margin-top:12px;
+    }
+
+    label{
+      display: block;
+      font-weight: 650;
+      margin-bottom:6px;
+    }
+
+    input{
+      width: 100%;
+      font: inherit;
+      font-size: 22px;
+      border: 1px solid #aebdb2;
+      border-radius: 10px;
+      padding: 12px;
+      background: white;
+      color:#182b24;
+    }
+
+    .quick{
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 6px;
+      margin-top:8px;
+    }
+
+    .quick button{
+      background: #e8eee8;
+      color: #174c3c;
+      padding: 12px 0;
+      font-size:14px;
+    }
+
+    .change{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 12px;
+      background: #e8eee8;
+      border-radius: 10px;
+      font-weight:700;
+    }
+
+    .change strong{
+      font-size:27px;
+    }
+
+    .header-top{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap:8px;
+    }
+
+    .header-top h1{
+      min-width: 0;
+      font-size:clamp(17px,4.6vw,23px);
+    }
+
+    .reset{
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 8px 11px;
+      background: #a12c32;
+      color: white;
+      font-size: 14px;
+      white-space:nowrap;
+    }
+
+    .note{
+      text-align: center;
+      color: #65756b;
+      font-size: 12px;
+      margin:12px 0;
+    }
+
+    [hidden]{
+      display:none!important;
+    }
+
+    .total.payout{
+      background: #a12c32;
+      color:#fff;
+    }
+
+    .total.payout #totalLabel{
+      font-weight:750;
+    }
+
+    main{
+      padding: 8px;
+      max-width:520px;
+    }
+
+    header{
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      border-radius:10px;
+    }
+
+    .header-top h1{
+      font-size: clamp(15px,4.6vw,20px);
+      overflow-wrap:anywhere;
+    }
+
+    .reset{
+      min-height: 36px;
+      padding:5px 10px;
+    }
+
+    .products{
+      display: flex;
+      flex-direction: column;
+      gap:3px;
+    }
+
+    .product{
+      display: flex;
+      align-items: center;
+      min-height: 43px;
+      border-radius:8px;
+    }
+
+    .add{
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      padding: 3px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      text-align: left;
+      border-radius:0;
+    }
+
+    .name{
+      font-size: 17px;
+      line-height: 1.15;
+      overflow-wrap:normal;
+    }
+
+    .sub{
+      font-size: 11px;
+      line-height:1.2;
+    }
+
+    .step{
+      flex-shrink: 0;
+      gap: 5px;
+      padding: 2px 4px;
+      justify-content:flex-end;
+    }
+
+    .step button{
+      width: 39px;
+      height: 38px;
+      font-size: 23px;
+      border-radius:7px;
+    }
+
+    .step strong{
+      font-size: 18px;
+      text-align: center;
+      min-width: 28px;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .receipt{
+      padding: 6px;
+      margin-top: 6px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction:column;
+    }
+
+    .details{
+      order: 4;
+      margin-top: 3px;
+      font-size: 12px;
+      color:#51665a;
+    }
+
+    .details summary{
+      cursor: pointer;
+      padding:3px 2px;
+    }
+
+    .total{
+      order: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin: 0;
+      border-radius:8px;
+    }
+
+    .total strong{
+      font-size: 30px;
+      white-space:nowrap;
+    }
+
+    .total span{
+      font-size:14px;
+    }
+
+    .pay{
+      order: 1;
+      margin-top: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap:4px 8px;
+    }
+
+    .pay label{
+      font-size: 13px;
+      margin:0;
+    }
+
+    .pay input{
+      font-size: 16px;
+      padding: 6px 8px;
+      min-height:36px;
+    }
+
+    .quick{
+      grid-column: 1/-1;
+      margin: 0;
+      gap:4px;
+    }
+
+    .quick button{
+      padding: 6px 0;
+      min-height: 34px;
+      font-size:13px;
+    }
+
+    .change{
+      order: 2;
+      margin-top: 4px;
+      padding: 5px 8px;
+      font-size:14px;
+    }
+
+    .change strong{
+      font-size:22px;
+    }
+
+    .note{
+      margin: 4px 0 0;
+      font-size:10px;
+    }
+
+    @media(max-width:350px){
+      .name{
+        font-size:16px;
+      }
+      .step{
+        gap:2px;
+      }
+      .step button{
+        width:35px;
+      }
+      .step strong{
+        min-width:23px;
+      }
+      .total strong{
+        font-size:26px;
+      }
+    }
+
+    .product{
+      min-height:49px;
+    }
+
+    .add{
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      align-self:stretch;
+    }
+
+    .emoji{
+      flex: 0 0 25px;
+      width: 25px;
+      text-align: center;
+      font-size: 23px;
+      line-height:1;
+    }
+
+    .info{
+      display: flex;
+      flex-direction: column;
+      min-width:0;
+    }
+
+    .name{
+      font-size: 17px;
+      overflow-wrap:normal;
+    }
+
+    .step{
+      gap: 5px;
+      padding:1px 4px;
+    }
+
+    .step button{
+      width: 44px;
+      height: 44px;
+      font-size:26px;
+    }
+
+    .step strong{
+      font-size: 20px;
+      min-width:28px;
+    }
+
+    @media(max-width:350px){
+      .name{
+        font-size:15px;
+      }
+      .emoji{
+        font-size: 20px;
+        flex-basis: 22px;
+        width:22px;
+      }
+      .add{
+        gap: 5px;
+        padding:4px 5px;
+      }
+      .step{
+        gap:2px;
+      }
+      .step button{
+        width: 40px;
+        height: 44px;
+        font-size:24px;
+      }
+      .step strong{
+        min-width: 23px;
+        font-size:18px;
+      }
+    }
+
+    .product{
+      border-left-width:4px;
+    }
+
+    .product.drinks{
+      background: #fbe9e8;
+      border-left-color:#ce8580;
+    }
+
+    .product.food{
+      background: #fbf3e5;
+      border-left-color:#c49a58;
+    }
+
+    .product.other{
+      background: #edf5fa;
+      border-left-color:#729eb9;
+    }
+
+    .product .add{
+      background:transparent;
+    }
+
+    .product.group-start{
+      margin-top:3px;
+    }
+
+    .product .step button{
+      background: #fff;
+      border: 1px solid #a2b3a9;
+      color: #174c3c;
+      box-shadow:0 1px 1px #182b2414;
+    }
+
+    .product .step button.plus,.product .step button.minus:not(:disabled){
+      background: #174c3c;
+      color: #fff;
+      border-color:#174c3c;
+    }
+
+    .product .step button:disabled{
+      opacity:.55;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- HTML: sichtbare Bereiche des Rechners -->
+  <main>
+    <header>
+      <div class="header-top">
+        <h1>Weihnachtsmarktrechner</h1>
+        <button class="reset" id="reset" aria-label="Bestellung zurücksetzen">↻ Reset</button>
+      </div>
+    </header>
+
+    <!-- Artikelzeilen werden durch JavaScript erzeugt. -->
+    <div class="products" id="products"></div>
+
+    <section class="receipt">
+      <details class="details">
+        <summary>Bestelldetails</summary>
+        <div id="lines" aria-live="polite"></div>
+      </details>
+
+      <div class="total" aria-live="polite">
+        <span id="totalLabel">Zu zahlen</span>
+        <strong id="total">0 €</strong>
+      </div>
+
+      <div class="pay" id="pay">
+        <label for="paid">Erhaltenes Bargeld (€)</label>
+        <input id="paid" inputmode="decimal" placeholder="0" autocomplete="off">
+        <div class="quick" id="quick"></div>
+      </div>
+
+      <div class="change" id="change" hidden aria-live="polite">
+        <span id="changeLabel"></span>
+        <strong id="changeValue"></strong>
+      </div>
+    </section>
+
+    <p class="note">Version 0.9.9</p>
+  </main>
+
+  <!-- JavaScript: Artikel, Preise und Berechnungen -->
+  <script>
+
+    // 1. Sortiment und Preise
+    // Alle Geldbeträge sind in Cent angegeben: 100 = 1 Euro.
+    // deposit: PFAND bedeutet, dass zusätzlich Pfand berechnet wird.
+    const PFAND = 150;
+    const items = [
+      {name: 'Glühwein', group: 'drinks', emoji: '🍷', price: 100, deposit: PFAND},
+      {name: 'Kinderpunsch', group: 'drinks', emoji: '🧃', price: 100, deposit: PFAND},
+      {name: 'Wasser', group: 'drinks', emoji: '💧', price: 100, deposit: PFAND},
+      {name: 'Waffeln', group: 'food', emoji: '🧇', price: 100, deposit: 0},
+      {name: 'Vanillekipferl', group: 'food', emoji: '🍪', price: 100, deposit: 0},
+      {name: 'Gebrannte Mandeln', group: 'food', emoji: '🌰', price: 100, deposit: 0},
+      {name: 'Kerzen', group: 'other', emoji: '🕯️', price: 100, deposit: 0},
+      {name: 'Pfand zurück', group: 'other', emoji: '↩️', price: -PFAND, deposit: 0}
+    ];
+
+    // 2. Mengen und Hilfsfunktionen
+    let counts = items.map(() => 0);
+    const $ = id => document.getElementById(id);
+
+    const euro = c => (c / 100).toLocaleString('de-DE', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: c % 100 === 0 ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+
+    const sum = () => items.reduce(
+      (s, p, i) => s + counts[i] * (p.price + p.deposit), 0
+    );
+
+    // 3. Artikelzeilen erzeugen und Plus-/Minus-Buttons verbinden
+    items.forEach((p, i) => {
+      const el = document.createElement('div');
+      el.className = 'product ' + p.group +
+        (i > 0 && items[i - 1].group !== p.group ? ' group-start' : '');
+
+      el.innerHTML = `<button class="add"><span class="emoji" aria-hidden="true">${p.emoji}</span><span class="info"><span class="name">${p.name}</span><span class="sub">${euro(p.price)}${p.deposit?' + '+euro(p.deposit)+' Pfand':''}</span></span></button><div class="step"><button class="minus" aria-label="${p.name} entfernen">−</button><strong id="count${i}">0</strong><button class="plus" aria-label="${p.name} hinzufügen">+</button></div>`;
+
+      const update = d => {
+        counts[i] = Math.max(0, counts[i] + d);
+        if (counts.every(n => n === 0)) $('paid').value = '';
+        render();
+      };
+
+      el.querySelector('.add').onclick = () => update(1);
+      el.querySelector('.plus').onclick = () => update(1);
+      el.querySelector('.minus').onclick = () => update(-1);
+      $('products').append(el);
+    });
+
+    // 4. Bestellung im aktuellen Browser-Tab zwischenspeichern
+    const storageKey = 'weihnachtsmarkt-bestellung-v1';
+
+    function saveOrder() {
+      try {
+        if (counts.every(n => n === 0)) {
+          sessionStorage.removeItem(storageKey);
+          return;
+        }
+        sessionStorage.setItem(storageKey, JSON.stringify({
+          counts: Object.fromEntries(items.map((p, i) => [p.name, counts[i]])),
+          paid: $('paid').value
+        }));
+      } catch (e) {
+        // Rechner bleibt auch ohne Speicher nutzbar.
+      }
+    }
+
+    function restoreOrder() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+        if (!saved || !saved.counts) return;
+        counts = items.map(p => {
+          const n = saved.counts[p.name];
+          return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+        });
+        $('paid').value = counts.some(n => n > 0) &&
+          typeof saved.paid === 'string' ? saved.paid : '';
+      } catch (e) {
+        // Ungültige oder nicht verfügbare Daten ignorieren.
+      }
+    }
+
+    // 5. Anzeige aktualisieren: Mengen, Summe, Pfand und Rückgeld
+    function render() {
+      saveOrder();
+      const t = sum();
+      let lines = [];
+
+      items.forEach((p, i) => {
+        $('count' + i).textContent = counts[i];
+        document.querySelectorAll('.minus')[i].disabled = !counts[i];
+        if (counts[i]) lines.push([`${counts[i]} × ${p.name}`, counts[i] * p.price]);
+      });
+
+      const dep = items.reduce((s, p, i) => s + p.deposit * counts[i], 0);
+      if (dep) lines.push(['Getränkepfand', dep]);
+
+      $('lines').innerHTML = lines.length
+        ? lines.map(([s, c]) => `<div class="line"><span>${s}</span><strong>${euro(c)}</strong></div>`).join('')
+        : '<div class="line">Noch keine Artikel ausgewählt</div>';
+
+      // Negative Summen als rote Auszahlung anzeigen.
+      $('totalLabel').textContent = t < 0 ? '↓ Geld an Kunden auszahlen' : 'Zu zahlen';
+      $('total').parentElement.classList.toggle('payout', t < 0);
+      $('total').textContent = euro(Math.abs(t));
+      $('pay').hidden = t <= 0;
+
+      // Bargeld prüfen und Rückgeld bzw. fehlenden Betrag berechnen.
+      const raw = $('paid').value.trim().replace(',', '.');
+      const valid = /^\d+(\.\d{0,2})?$/.test(raw);
+      const paid = valid ? Math.round(Number(raw) * 100) : 0;
+      $('change').hidden = !(t > 0 && valid);
+
+      if (t > 0 && valid) {
+        $('changeLabel').textContent = paid >= t ? 'Rückgeld' : 'Noch offen';
+        $('changeValue').textContent = euro(Math.abs(paid - t));
+        $('changeValue').style.color = paid >= t ? '#174c3c' : '#a12c32';
+      }
+    }
+
+    // 6. Geldschein-Buttons und Reset
+    [5, 10, 20, 50].forEach(v => {
+      const b = document.createElement('button');
+      b.textContent = typeof v === 'number' ? v + ' €' : v;
+      b.onclick = () => {
+        $('paid').value = typeof v === 'number'
+          ? String(v) : (sum() / 100).toFixed(2).replace('.', ',');
+        render();
+      };
+      $('quick').append(b);
+    });
+
+    $('paid').addEventListener('input', render);
+    $('reset').onclick = () => {
+      counts.fill(0);
+      $('paid').value = '';
+      document.querySelector('.details').open = false;
+      render();
+    };
+
+    // 7. Start: gespeicherte Bestellung laden und anzeigen
+    restoreOrder();
+    render();
+  </script>
+</body>
+</html>
