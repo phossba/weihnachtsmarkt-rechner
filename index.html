@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174c3c">
+  <meta name="theme-color" content="#141a18">
   <title>Weihnachtsmarkt-Rechner</title>
 
   <!-- CSS: Farben, Größen und Layout -->
@@ -586,6 +586,29 @@
       .snow { display: none; }
     }
 
+  
+    /* Dark-Version: nur Farben, keine Änderung an Layout oder Berechnung. */
+    :root { color-scheme: dark; }
+    body { background: #141a18; color: #f0f3f1; }
+    header, .total { background: #174c3c; }
+    .product { border-color: #444c48; }
+    .product.drinks { background: #392729; border-left-color: #b96d70; }
+    .product.food { background: #383026; border-left-color: #c49a58; }
+    .product.other { background: #25333e; border-left-color: #729eb9; }
+    .sub, .details, .note { color: #c2ccc7; }
+    .receipt { background: #202925; }
+    input { background: #141a18; color: #f0f3f1; border-color: #66776e; }
+    input::placeholder { color: #a7b3ad; }
+    .quick button { background: #36463e; color: #f0f3f1; }
+    .change { background: #2e4036; }
+    .product .step button { background: #29312d; color: #c2ccc7; border-color: #66776e; box-shadow: none; }
+    .product .step button.plus,
+    .product .step button.minus:not(:disabled) {
+      background: #24644d; color: #fff; border-color: #45876c;
+    }
+    .product .step button:disabled { opacity: .55; }
+    .snowflake { background: rgba(255,255,255,.55); box-shadow: none; }
+
   </style>
 </head>
 <body>
@@ -645,7 +668,7 @@
       </div>
     </section>
 
-    <p class="note">Version 1.0.1</p>
+    <p class="note">Version 1.0.2</p>
   </main>
 
   <!-- JavaScript: Artikel, Preise und Berechnungen -->
@@ -769,7 +792,7 @@
       if (t > 0 && valid) {
         $('changeLabel').textContent = paid >= t ? 'Rückgeld' : 'Noch offen';
         $('changeValue').textContent = euro(Math.abs(paid - t));
-        $('changeValue').style.color = paid >= t ? '#174c3c' : '#a12c32';
+        $('changeValue').style.color = paid >= t ? '#a4e6bc' : '#ffaaaa';
       }
     }
 
