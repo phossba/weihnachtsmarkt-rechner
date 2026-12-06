@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#141a18">
   <title>Weihnachtsmarkt-Rechner</title>
 
+  <script>
+    // Gespeichertes Farbschema vor dem ersten Zeichnen anwenden.
+    try {
+      document.documentElement.classList.toggle('light-mode', localStorage.getItem('weihnachtsmarkt-theme-v1') === 'light');
+    } catch (e) {}
+  </script>
+
   <!-- CSS: Farben, Größen und Layout -->
   <style>
     *{
@@ -588,28 +595,37 @@
 
   
     /* Dark-Version: nur Farben, keine Änderung an Layout oder Berechnung. */
-    :root { color-scheme: dark; }
-    body { background: #141a18; color: #f0f3f1; }
-    header, .total { background: #174c3c; }
-    .product { border-color: #444c48; }
-    .product.drinks { background: #392729; border-left-color: #b96d70; }
-    .product.food { background: #383026; border-left-color: #c49a58; }
-    .product.other { background: #25333e; border-left-color: #729eb9; }
-    .sub, .details, .note { color: #c2ccc7; }
-    .receipt { background: #202925; }
-    input { background: #141a18; color: #f0f3f1; border-color: #66776e; }
-    input::placeholder { color: #a7b3ad; }
-    .quick button { background: #36463e; color: #f0f3f1; }
-    .change { background: #2e4036; }
-    .product .step button { background: #29312d; color: #c2ccc7; border-color: #66776e; box-shadow: none; }
-    .product .step button.plus,
-    .product .step button.minus:not(:disabled) {
+    html:not(.light-mode) { color-scheme: dark; }
+    html:not(.light-mode) body { background: #141a18; color: #f0f3f1; }
+    html:not(.light-mode) header, html:not(.light-mode) .total { background: #174c3c; }
+    html:not(.light-mode) .product { border-color: #444c48; }
+    html:not(.light-mode) .product.drinks { background: #392729; border-left-color: #b96d70; }
+    html:not(.light-mode) .product.food { background: #383026; border-left-color: #c49a58; }
+    html:not(.light-mode) .product.other { background: #25333e; border-left-color: #729eb9; }
+    html:not(.light-mode) .sub, html:not(.light-mode) .details, html:not(.light-mode) .note { color: #c2ccc7; }
+    html:not(.light-mode) .receipt { background: #202925; }
+    html:not(.light-mode) input { background: #141a18; color: #f0f3f1; border-color: #66776e; }
+    html:not(.light-mode) input::placeholder { color: #a7b3ad; }
+    html:not(.light-mode) .quick button { background: #36463e; color: #f0f3f1; }
+    html:not(.light-mode) .change { background: #2e4036; }
+    html:not(.light-mode) .product .step button { background: #29312d; color: #c2ccc7; border-color: #66776e; box-shadow: none; }
+    html:not(.light-mode) .product .step button.plus,
+    html:not(.light-mode) .product .step button.minus:not(:disabled) {
       background: #24644d; color: #fff; border-color: #45876c;
     }
-    .product .step button:disabled { opacity: .55; }
-    .snowflake { background: rgba(255,255,255,.55); box-shadow: none; }
+    html:not(.light-mode) .product .step button:disabled { opacity: .55; }
+    html:not(.light-mode) .snowflake { background: rgba(255,255,255,.55); box-shadow: none; }
 
-  </style>
+  
+    /* Umschalter: links hell, rechts dunkel. */
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .theme-switch { position: relative; width: 38px; height: 24px; padding: 0; border: 1px solid #a9bbb1; border-radius: 20px; background: #dce5df; }
+    .theme-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #174c3c; transition: transform .18s ease; }
+    html:not(.light-mode) .theme-switch { background: #202925; }
+    html:not(.light-mode) .theme-switch::after { background: #f0f3f1; transform: translateX(14px); }
+    .header-top h1 { font-size: clamp(14px, 4vw, 20px); }
+    @media (prefers-reduced-motion: reduce) { .theme-switch::after { transition: none; } }
+</style>
 </head>
 <body>
   <!-- Leichter Schneefall ohne Einfluss auf die Bedienung -->
@@ -638,7 +654,10 @@
     <header>
       <div class="header-top">
         <h1>Weihnachtsmarktrechner</h1>
-        <button class="reset" id="reset" aria-label="Bestellung zurücksetzen">↻ Reset</button>
+        <div class="header-actions">
+          <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-label="Dunkelmodus" aria-checked="true"></button>
+          <button class="reset" id="reset" aria-label="Bestellung zurücksetzen">↻ Reset</button>
+        </div>
       </div>
     </header>
 
@@ -668,7 +687,7 @@
       </div>
     </section>
 
-    <p class="note">Version 1.0.2</p>
+    <p class="note">Version 1.0.3</p>
   </main>
 
   <!-- JavaScript: Artikel, Preise und Berechnungen -->
@@ -792,7 +811,9 @@
       if (t > 0 && valid) {
         $('changeLabel').textContent = paid >= t ? 'Rückgeld' : 'Noch offen';
         $('changeValue').textContent = euro(Math.abs(paid - t));
-        $('changeValue').style.color = paid >= t ? '#a4e6bc' : '#ffaaaa';
+        $('changeValue').style.color = document.documentElement.classList.contains('light-mode')
+          ? (paid >= t ? '#174c3c' : '#a12c32')
+          : (paid >= t ? '#a4e6bc' : '#ffaaaa');
       }
     }
 
@@ -815,6 +836,20 @@
       document.querySelector('.details').open = false;
       render();
     };
+
+    // Farbschema umschalten, unabhängig vom Bestellungs-Reset.
+    function syncTheme() {
+      const light = document.documentElement.classList.contains('light-mode');
+      $('themeSwitch').setAttribute('aria-checked', String(!light));
+      document.querySelector('meta[name="theme-color"]').content = light ? '#174c3c' : '#141a18';
+    }
+    $('themeSwitch').onclick = () => {
+      const light = document.documentElement.classList.toggle('light-mode');
+      try { localStorage.setItem('weihnachtsmarkt-theme-v1', light ? 'light' : 'dark'); } catch (e) {}
+      syncTheme();
+      render();
+    };
+    syncTheme();
 
     // 7. Start: gespeicherte Bestellung laden und anzeigen
     restoreOrder();
