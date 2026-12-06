@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="de" class="light-mode">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174c3c">
+  <meta name="theme-color" content="#141a18">
   <title>Weihnachtsmarkt-Rechner</title>
 
   <script>
     // Gespeichertes Farbschema vor dem ersten Zeichnen anwenden.
     try {
-      document.documentElement.classList.toggle('light-mode', localStorage.getItem('weihnachtsmarkt-theme-v1') !== 'dark');
+      document.documentElement.classList.toggle('light-mode', localStorage.getItem('weihnachtsmarkt-theme-v1') === 'light');
     } catch (e) {}
   </script>
 
@@ -658,7 +658,7 @@
       <div class="header-top">
         <h1>Weihnachtsmarktrechner</h1>
         <div class="header-actions">
-          <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-label="Dunkelmodus" aria-checked="false"></button>
+          <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-label="Dunkelmodus" aria-checked="true"></button>
           <button class="reset" id="reset" aria-label="Bestellung zurücksetzen">↻ Reset</button>
         </div>
       </div>
@@ -690,7 +690,7 @@
       </div>
     </section>
 
-    <p class="note">Version 1.0.6</p>
+    <p class="note">Version 1.0.7</p>
   </main>
 
   <!-- JavaScript: Artikel, Preise und Berechnungen -->
