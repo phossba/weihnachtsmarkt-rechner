@@ -555,9 +555,61 @@
       opacity:.55;
     }
 
+  
+    /* Dezenter Schneefall: rein dekorativ, blockiert keine Berührungen. */
+    .snow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 1px rgba(90, 125, 145, 0.6);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes snowfall {
+      from { transform: translate3d(0, -12px, 0); }
+      to { transform: translate3d(var(--drift), calc(100vh + 24px), 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+
   </style>
 </head>
 <body>
+  <!-- Leichter Schneefall ohne Einfluss auf die Bedienung -->
+  <div class="snow" aria-hidden="true">
+    <span class="snowflake" style="--x:7%;--size:3px;--duration:12s;--delay:-0s;--drift:18px"></span>
+    <span class="snowflake" style="--x:44%;--size:4px;--duration:19s;--delay:-11s;--drift:-19px"></span>
+    <span class="snowflake" style="--x:81%;--size:5px;--duration:15s;--delay:-22s;--drift:20px"></span>
+    <span class="snowflake" style="--x:18%;--size:3px;--duration:22s;--delay:-10s;--drift:-21px"></span>
+    <span class="snowflake" style="--x:55%;--size:4px;--duration:18s;--delay:-21s;--drift:22px"></span>
+    <span class="snowflake" style="--x:92%;--size:5px;--duration:14s;--delay:-9s;--drift:-23px"></span>
+    <span class="snowflake" style="--x:29%;--size:3px;--duration:21s;--delay:-20s;--drift:24px"></span>
+    <span class="snowflake" style="--x:66%;--size:4px;--duration:17s;--delay:-8s;--drift:-25px"></span>
+    <span class="snowflake" style="--x:3%;--size:5px;--duration:13s;--delay:-19s;--drift:26px"></span>
+    <span class="snowflake" style="--x:40%;--size:3px;--duration:20s;--delay:-7s;--drift:-27px"></span>
+    <span class="snowflake" style="--x:77%;--size:4px;--duration:16s;--delay:-18s;--drift:28px"></span>
+    <span class="snowflake" style="--x:14%;--size:5px;--duration:12s;--delay:-6s;--drift:-29px"></span>
+    <span class="snowflake" style="--x:51%;--size:3px;--duration:19s;--delay:-17s;--drift:30px"></span>
+    <span class="snowflake" style="--x:88%;--size:4px;--duration:15s;--delay:-5s;--drift:-31px"></span>
+    <span class="snowflake" style="--x:25%;--size:5px;--duration:22s;--delay:-16s;--drift:32px"></span>
+    <span class="snowflake" style="--x:62%;--size:3px;--duration:18s;--delay:-4s;--drift:-33px"></span>
+    <span class="snowflake" style="--x:99%;--size:4px;--duration:14s;--delay:-15s;--drift:34px"></span>
+    <span class="snowflake" style="--x:36%;--size:5px;--duration:21s;--delay:-3s;--drift:-35px"></span>
+  </div>
   <!-- HTML: sichtbare Bereiche des Rechners -->
   <main>
     <header>
@@ -593,7 +645,7 @@
       </div>
     </section>
 
-    <p class="note">Version 1.0.0</p>
+    <p class="note">Version 1.0.1</p>
   </main>
 
   <!-- JavaScript: Artikel, Preise und Berechnungen -->
